@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO_DO_LIST</title>
+    <style>
+        body{
+         background-color: rgb(36, 36, 93);
+        }
+        .nav{
+            width: 900px;
+            height: 80px;
+            background: linear-gradient(-6deg,red 10%,blue 70%,purple);
+            border-radius: 25px;
+            position: absolute;
+            left: 260px;
+        }
+        .container{
+            height: 600px;
+            width: 600px;
+            position: relative;
+            overflow-y: scroll;
+            position: absolute;
+            top: 110px;
+            left: 400px;
+        }
+        .todo{
+            width: 100%;
+            height: 100px;
+            background-color: rgba(23,23,23,0.5);
+            margin: 10px 0px;
+            color: white;
+            display: grid;
+            grid-template-columns: 522px 80px;
+            grid-template-rows: repeat(1,1fr);
+            font-weight: bolder;
+            font-size: 25px;
+            overflow-y: scroll;
+        }
+        .text{
+            background-color: rgba(23,23,23,0.5);
+            position: absolute;
+            left: 320px;
+            width: 300px;
+            height: 30px;
+            bottom: 10px;
+            color: wheat;
+        }
+        .btn{
+            background-color: red;
+            color: white;
+            position: absolute;
+            height: 30px;
+            width: 30px;
+            left: 630px;
+            padding: 0px;
+            bottom: 10px;
+        }
+        .but{
+            background-color: red;
+            color: white;
+        }
+        #delete{
+            display: none;
+        }
+        a button{
+            color: white;
+            background-color: blueviolet;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 20px;
+        }
+        .done{
+            background-color: blue;
+            color: wheat;
+        }
+        #donee{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/tasks"><button>DONE TASKS</button></a>
+         <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="text" class="text" placeholder="ADD YOU TASKS">
+            <button type="submit" class="btn">+</button>
+         </form>
+    </div>
+    <div class="container">
+        {%for var in v%}
+        <div class="todo">
+            <div class="content">{{var}}</div>
+            <div class="delete">
+                <form method="POST" action="del">
+                    {% csrf_token %}
+                    <input type="text"  id="delete" class="dn" value='{{var}}' name="texting">
+                    <button type="submit" class="but" >DELETE</button>
+                </form>
+                  <button class="b" style="background-color: blueviolet; color: white;">EDIT</button>
+                <form action="done" method="POST">
+                    {% csrf_token %}
+                    <input type="text" name="n" value='{{var}}' id="donee">
+                    <button type="submit" class="done">DONE</button>
+                </form>
+            </div>
+        </div>
+        {% endfor%}
+    </div>
+    <script>
+    let n=document.getElementsByClassName("b");
+        for(let i=0;i<(n.length);i++)
+    {
+      n[i].addEventListener("click",()=>{
+            document.getElementsByClassName("text")[0].value=document.getElementsByClassName("dn")[i].value;
+        })
+    }
+    </script>
+</body>
+</html>
